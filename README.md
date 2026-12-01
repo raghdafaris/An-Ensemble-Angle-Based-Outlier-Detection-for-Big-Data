@@ -1,4 +1,6 @@
-# Angle-Based Outlier Detection Ensemble for Big Data
+# An Ensemble Angle-Based Outlier Detection for Big Data (MATLAB)
+
+> Published: Al-Taei, R., Amir Haeri, M. et al. (2019). *An Ensemble Angle-Based Outlier Detection for Big Data*. Springer. [DOI: 10.1007/978-3-030-33495-6_8](https://doi.org/10.1007/978-3-030-33495-6_8)
 
 **Author:** [Raghda Al-Taei](https://www.linkedin.com/in/raghda-merry-al-taei-030738120)
 For more detailed information, check out the full paper on Springer:  
@@ -43,13 +45,21 @@ This method has been tested on several real-world datasets, such as:
     ```
 2. Place your dataset in the working directory.
 
+### Data
+The benchmark datasets (`arrhythmia.mat`, `wbc.mat`, `speech.mat`, `satimage-2.mat`, `musk.mat`, ...) come from the
+[ODDS outlier detection library](https://odds.cs.stonybrook.edu/). Download the `.mat` file you want and place it in the repository folder.
+
 ### Usage
-The primary script for running the outlier detection ensemble method is `main.m`. To execute the outlier detection algorithm on your dataset, load the desired dataset and run the `main.m` file. You can customize the parameters like bagging percentage and number of random vectors based on your dataset and requirements.
+The main script is `mainABOD.m`. Open it in MATLAB, uncomment the `load(...)` line for the dataset you want
+(`arrhythmia.mat` is selected by default), and run it:
 
 ```matlab
-% Load the dataset and execute the main script
-run('main.m')
-  ```
+mainABOD
+```
+
+The pipeline runs bagging (`Bagging.m`, `sampling.m`), then LSH dimensionality reduction (`LSH.m`), then angle-based outlier scores (`ABOD.m`), then SVM aggregation.
+Bagging percentage and the number of random LSH vectors can be changed at the top of `mainABOD.m`.
+
 ## Paper PDF 
 The PDF of the paper is included in this repository. You can find it at the following link:
 - [Download Paper](https://github.com/raghdafaris/An-Ensemble-Angle-Based-Outlier-Detection-for-Big-Data/blob/main/An%20Ensemble%20Angle-Based%20Outlier%20Detection%20for%20Big%20Data.pdf)  
